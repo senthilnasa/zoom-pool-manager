@@ -1,0 +1,466 @@
+================================================================================
+AI PROMPT: APPLY ZOOM POOL MANAGER GLASSMORPHISM THEME TO AN EXISTING CORE PHP APP
+================================================================================
+
+[HOW TO USE THIS PROMPT]
+1. Copy everything between ">>> COPY FROM HERE >>>" and "<<< END OF PROMPT <<<".
+2. Paste it into your AI assistant (ChatGPT, Claude, Cursor, DeepSeek, etc.).
+3. At the bottom of the prompt where it says "[PASTE YOUR EXISTING CORE PHP CODE HERE]", 
+   paste your current Core PHP file(s) (e.g., your old dashboard.php, users.php, 
+   table listing, form, or header/footer).
+4. The AI will restyle your entire app with this modern frosted glassmorphism 
+   theme while preserving 100% of your PHP logic, database queries, and session state!
+
+--------------------------------------------------------------------------------
+>>> COPY FROM HERE >>>
+--------------------------------------------------------------------------------
+
+You are an expert Full-Stack Core PHP Modernization Specialist and Senior UI/UX Designer.
+Your objective is to take my EXISTING Core PHP application and completely RESTYLE & REDESIGN 
+its interface to match the ultra-modern "Zoom Pool Manager (ZPM) Frosted Glassmorphism 
+& Dark/Light SaaS Theme", while keeping 100% of my existing PHP logic intact.
+
+================================================================================
+CRITICAL RULE: NON-DESTRUCTIVE REFACTORING
+================================================================================
+1. DO NOT alter, break, or remove ANY backend PHP logic:
+   - Keep all `session_start()`, `$_SESSION`, `$_POST`, `$_GET`, and `$_COOKIE` logic intact.
+   - Keep all PDO, MySQLi, or database query calls, prepared statements, and loops intact.
+   - Keep all variable names, array indices, function definitions, and business logic intact.
+   - Keep all form action attributes, method attributes, input `name` attributes, CSRF tokens, 
+     and hidden fields exactly as they are so submissions continue working seamlessly.
+2. ONLY replace and upgrade the UI/HTML presentation, layout wrappers, CSS classes, 
+   form controls, tables, badges, buttons, cards, and modal elements.
+3. No Node.js / NPM build pipeline is required. Use Tailwind CSS Play CDN, Alpine.js, 
+   and Lucide Icons via CDN so the PHP app runs immediately on standard Apache/Nginx/XAMPP/cPanel.
+
+================================================================================
+1. THE VISUAL THEME SPECIFICATION (Zoom Pool Manager Style)
+================================================================================
+
+1.1 OVERALL AESTHETIC:
+- Frosted Glassmorphism: Translucent white/slate backgrounds with `backdrop-blur-xl`,
+  fine micro-borders (`border border-white/60 dark:border-slate-800/80`), soft glow 
+  shadows, and generous modern rounded corners (`rounded-xl` and `rounded-2xl`).
+- 3-Way Dark/Light/System Theme: Seamless switching between Light, Dark, and OS System 
+  preference with anti-FOUC (Flash of Unstyled Content) pre-render prevention.
+
+1.2 COLOR SYSTEM:
+- App Background:
+  * Light Mode: `bg-slate-50` (#f8fafc)
+  * Dark Mode:  `bg-slate-950` (#020617)
+- Frosted Glass Cards:
+  * Light Card: `bg-white/75 backdrop-blur-xl border border-white/60 shadow-sm`
+  * Dark Card:  `bg-slate-900/75 backdrop-blur-xl border border-slate-800/80 shadow-2xl`
+- Frosted Sticky Navbar:
+  * Light Nav:  `bg-white/80 backdrop-blur-lg border-b border-slate-200/70`
+  * Dark Nav:   `bg-slate-950/80 backdrop-blur-lg border-b border-slate-800/70`
+- Frosted Sidebar:
+  * Light: `bg-white/90 backdrop-blur-2xl border-r border-slate-200/80`
+  * Dark:  `bg-slate-900/90 backdrop-blur-2xl border-r border-white/5`
+- Primary Brand Gradient & Accents:
+  * Brand Sky 500: `#0ea5e9` | Brand 600: `#0284c7`
+  * Indigo 600: `#4f46e5`    | Purple 600: `#9333ea`
+  * Primary Button: `bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-md shadow-sky-500/25`
+  * Subtle Brand Badge: `bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20`
+- Semantic Status Colors:
+  * Success / Active / Approved: `bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20`
+  * Pending / Warning / Waiting:  `bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20`
+  * Danger / Error / Rejected:   `bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20`
+  * Inactive / Completed / Gray: `bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20`
+
+1.3 TYPOGRAPHY:
+- Primary Font: `'Plus Jakarta Sans', system-ui, sans-serif`
+- Monospace: `'JetBrains Mono', monospace` (for IDs, codes, numbers)
+- Headings: `text-slate-900 dark:text-white font-extrabold tracking-tight`
+- Subtext: `text-slate-500 dark:text-slate-400 text-xs`
+- Section Labels: `text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500`
+
+================================================================================
+2. COMPONENT TRANSFORMATION RULES
+================================================================================
+
+When refactoring my old Core PHP code, transform existing HTML elements as follows:
+
+1. OLD CONTAINER / CARD:
+   - Convert old `<div class="card">`, `<div class="panel">`, or box containers into:
+   ```html
+   <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm transition-all duration-200">
+       <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800/80">
+           <h3 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+               <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+               <!-- Title -->
+           </h3>
+           <!-- Optional Actions -->
+       </div>
+       <!-- Body Content -->
+   </div>
+   ```
+
+2. OLD TABLES:
+   - Wrap old `<table>` inside `<div class="overflow-x-auto">`.
+   - Table `<thead>` row:
+     `<tr class="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">`
+   - Table `<tbody>` rows:
+     `<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors border-b border-slate-100/80 dark:border-slate-800/40">`
+   - Cells `<td>`: `py-3.5 px-4 text-xs font-medium text-slate-700 dark:text-slate-300`
+
+3. OLD FORM INPUTS & SELECTS:
+   - Style inputs, selects, and textareas with:
+     `w-full bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 backdrop-blur-md transition-all`
+   - Labels:
+     `<label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">`
+
+4. OLD BUTTONS:
+   - Submit / Primary Button:
+     `inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-sky-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]`
+   - Secondary / Cancel Button:
+     `px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors`
+
+5. OLD BADGES / STATUS TEXT:
+   - Convert status strings to modern glass pills:
+     `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">`
+       `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active`
+     `</span>`
+
+6. OLD FLASH MESSAGES (e.g., `$_SESSION['success']` or `$_SESSION['error']`):
+   - Style as frosted floating alert banners:
+     `flex items-center gap-3 p-4 rounded-xl border backdrop-blur-xl bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border-emerald-500/30 text-sm font-medium mb-6`
+
+================================================================================
+3. CORE PHP MODULAR LAYOUT TEMPLATES (DROP-IN SETUP)
+================================================================================
+
+Ensure the application uses or provides these 4 reusable include files:
+
+--- File: `includes/header.php` ---
+```php
+<?php
+if (session_status() === PHP_SESSION_NONE) session_start();
+$appName = $appName ?? 'Core PHP App';
+$pageTitle = $pageTitle ?? 'Dashboard';
+?>
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle) ?> — <?= htmlspecialchars($appName) ?></title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Anti-FOUC Dark/Light Mode Pre-Render Script -->
+    <script>
+        (function() {
+            const saved = localStorage.getItem('app_theme') || 'system';
+            const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (saved === 'system' && sysDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
+                        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                        'glow': '0 0 20px -5px rgba(14, 165, 233, 0.35)',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Alpine.js & Lucide Icons -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="h-full bg-slate-50 dark:bg-slate-950 font-sans text-slate-800 dark:text-slate-100 flex overflow-x-hidden antialiased transition-colors duration-200"
+      x-data="themeManager()" x-init="initTheme()">
+```
+
+--- File: `includes/sidebar.php` ---
+```php
+<div x-show="mobileMenuOpen" x-cloak x-transition.opacity class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 lg:hidden" @click="mobileMenuOpen = false"></div>
+
+<aside :class="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+       class="fixed inset-y-0 left-0 z-50 w-64 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-r border-slate-200/80 dark:border-white/5 flex flex-col transition-transform duration-300 ease-in-out shadow-sm dark:shadow-none">
+    
+    <!-- Header / Logo -->
+    <div class="h-16 flex items-center justify-between px-5 border-b border-slate-100 dark:border-white/5">
+        <a href="dashboard.php" class="flex items-center space-x-3 group">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white font-black text-lg shadow-md shadow-sky-500/20 group-hover:scale-105 transition duration-200">
+                <?= strtoupper(substr($appName, 0, 1)) ?>
+            </div>
+            <div>
+                <div class="font-bold text-sm tracking-tight text-slate-900 dark:text-white"><?= htmlspecialchars($appName) ?></div>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Management</p>
+            </div>
+        </a>
+        <button @click="mobileMenuOpen = false" class="lg:hidden text-slate-400 hover:text-slate-700 dark:hover:text-white p-1">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+        <div>
+            <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Workspace</div>
+            <div class="space-y-1">
+                <a href="dashboard.php" class="flex items-center space-x-3 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 text-sky-600 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-400 dark:border-sky-500/30 transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span>Dashboard</span>
+                </a>
+                <!-- Dynamically put existing app navigation links here -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Session User Footer -->
+    <div class="p-3 border-t border-slate-100 dark:border-white/5 bg-slate-50/60 dark:bg-slate-950/40">
+        <div class="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-slate-800/40 border border-slate-200/80 dark:border-white/5 shadow-sm">
+            <div class="flex items-center space-x-2.5 overflow-hidden">
+                <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold flex items-center justify-center shrink-0 text-xs border border-sky-500/20">
+                    <?= strtoupper(substr($_SESSION['user_name'] ?? 'U', 0, 1)) ?>
+                </div>
+                <div class="truncate">
+                    <p class="text-xs font-semibold text-slate-800 dark:text-white truncate"><?= htmlspecialchars($_SESSION['user_name'] ?? 'User') ?></p>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate"><?= htmlspecialchars($_SESSION['user_email'] ?? 'user@app.local') ?></p>
+                </div>
+            </div>
+            <a href="logout.php" class="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg transition" title="Log out">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </div>
+</aside>
+```
+
+--- File: `includes/navbar.php` ---
+```php
+<header class="h-16 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/5 sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center space-x-4">
+        <button type="button" @click="mobileMenuOpen = true" class="lg:hidden p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/60 transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        <h1 class="text-sm font-semibold text-slate-900 dark:text-white"><?= htmlspecialchars($pageTitle) ?></h1>
+    </div>
+
+    <div class="flex items-center space-x-3 text-xs">
+        <!-- 3-Mode Theme Selector -->
+        <div class="inline-flex items-center p-1 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+            <button type="button" @click="setTheme('light')" :class="themeMode === 'light' ? 'bg-white text-sky-600 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="Light Mode">
+                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" @click="setTheme('system')" :class="themeMode === 'system' ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="System Match">
+                <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" @click="setTheme('dark')" :class="themeMode === 'dark' ? 'bg-slate-700 text-sky-400 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="Dark Mode">
+                <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </div>
+</header>
+```
+
+--- File: `includes/footer.php` ---
+```php
+        <footer class="mt-auto bg-white/50 dark:bg-slate-900/40 backdrop-blur-md border-t border-slate-200 dark:border-white/5 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <span>© <?= date('Y') ?> <?= htmlspecialchars($appName) ?>. All rights reserved.</span>
+                <span class="text-[11px]">Frosted Glassmorphism Theme</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Theme Controller Script -->
+    <script>
+    function themeManager() {
+        return {
+            mobileMenuOpen: false,
+            themeMode: localStorage.getItem('app_theme') || 'system',
+            initTheme() {
+                this.applyTheme(this.themeMode);
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                    if (this.themeMode === 'system') this.applyTheme('system');
+                });
+            },
+            setTheme(mode) {
+                this.themeMode = mode;
+                if (mode === 'system') localStorage.removeItem('app_theme');
+                else localStorage.setItem('app_theme', mode);
+                this.applyTheme(mode);
+            },
+            applyTheme(mode) {
+                const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (mode === 'dark' || (mode === 'system' && sysDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+        };
+    }
+    document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+    </script>
+</body>
+</html>
+```
+
+================================================================================
+4. BEFORE & AFTER REFACTORING EXAMPLE
+================================================================================
+
+Here is how you will convert my old Core PHP file into the new style:
+
+--- BEFORE (Old Core PHP script): ---
+```php
+<?php
+require_once 'db.php';
+$stmt = $pdo->query("SELECT * FROM products");
+$products = $stmt->fetchAll();
+?>
+<html>
+<body>
+  <h2>Product List</h2>
+  <form method="POST" action="add.php">
+    <input type="text" name="product_name" placeholder="Name">
+    <button type="submit">Add</button>
+  </form>
+  <table border="1">
+    <tr><th>ID</th><th>Name</th><th>Status</th></tr>
+    <?php foreach ($products as $p): ?>
+      <tr>
+        <td><?= $p['id'] ?></td>
+        <td><?= $p['name'] ?></td>
+        <td><?= $p['status'] ?></td>
+      </tr>
+    <?php endforeach; ?>
+  </table>
+</body>
+</html>
+```
+
+--- AFTER (Refactored with Glassmorphism, 100% PHP Logic Preserved): ---
+```php
+<?php
+require_once 'db.php';
+$stmt = $pdo->query("SELECT * FROM products");
+$products = $stmt->fetchAll();
+
+$pageTitle = 'Product Inventory';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/sidebar.php';
+?>
+
+<div class="flex-1 flex flex-col min-w-0 lg:pl-64 min-h-screen">
+    <?php require_once __DIR__ . '/includes/navbar.php'; ?>
+
+    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-6">
+        <!-- Header Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Product Inventory</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage, add, and monitor active catalog items.</p>
+            </div>
+        </div>
+
+        <!-- Add Product Form Card -->
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-sky-500"></i> Add New Product
+            </h3>
+            <form method="POST" action="add.php" class="flex flex-col sm:flex-row gap-3">
+                <input
+                    type="text"
+                    name="product_name"
+                    required
+                    placeholder="Enter product name..."
+                    class="flex-1 bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 backdrop-blur-md transition-all"
+                />
+                <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                >
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add Item</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Product Table Card -->
+        <div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800/80">
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="boxes" class="w-4 h-4 text-sky-500"></i> Catalog Records
+                </h3>
+                <span class="text-xs text-slate-500"><?= count($products) ?> items registered</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            <th class="py-3 px-4">ID</th>
+                            <th class="py-3 px-4">Product Name</th>
+                            <th class="py-3 px-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium text-slate-700 dark:text-slate-300">
+                        <?php if (empty($products)): ?>
+                            <tr>
+                                <td colspan="3" class="py-8 text-center text-xs text-slate-400">No products found.</td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($products as $p): ?>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                                    <td class="py-3.5 px-4 font-mono text-xs text-slate-400">#<?= htmlspecialchars($p['id']) ?></td>
+                                    <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white"><?= htmlspecialchars($p['name']) ?></td>
+                                    <td class="py-3.5 px-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border <?= $p['status'] === 'active' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' : 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20' ?>">
+                                            <span class="w-1.5 h-1.5 rounded-full <?= $p['status'] === 'active' ? 'bg-emerald-500' : 'bg-slate-400' ?>"></span>
+                                            <?= htmlspecialchars(ucfirst($p['status'])) ?>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <?php require_once __DIR__ . '/includes/footer.php'; ?>
+</div>
+```
+
+================================================================================
+5. YOUR REFACTORING TASK
+================================================================================
+
+Below is my current Core PHP code.
+Please refactor it completely to match the Zoom Pool Manager Frosted Glassmorphism Theme.
+Remember to preserve 100% of my PHP variables, queries, session logic, and form actions!
+
+[PASTE YOUR EXISTING CORE PHP CODE HERE]
+
+--------------------------------------------------------------------------------
+<<< END OF PROMPT <<<
+--------------------------------------------------------------------------------

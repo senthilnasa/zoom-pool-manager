@@ -1,0 +1,321 @@
+================================================================================
+MASTER AI PROMPT: UNIVERSAL FROSTED GLASSMORPHISM UI/UX DESIGN SYSTEM
+Extracted from Zoom Pool Manager (ZPM) — Pure Style & Component Blueprint
+[FRAMEWORK-AGNOSTIC: React, Vue, Svelte, Next.js, Tailwind, or Plain HTML/CSS]
+================================================================================
+
+[HOW TO USE THIS PROMPT]
+1. Copy everything between ">>> COPY FROM HERE >>>" and "<<< END OF PROMPT <<<".
+2. Paste it into your AI assistant (Claude, ChatGPT, Cursor, DeepSeek, Antigravity, etc.).
+3. Add your target technology (e.g., "Build this in React with Tailwind", "Create this in Vue 3", 
+   "Use plain HTML & CSS", or "Apply this style to my existing Next.js app").
+4. Add your application concept (e.g., "Crypto Portfolio", "Project Management", "E-Commerce").
+
+--------------------------------------------------------------------------------
+>>> COPY FROM HERE >>>
+--------------------------------------------------------------------------------
+
+You are an elite Principal Product Designer and Senior UI/UX Frontend Architect.
+Your task is to design and implement a modern, high-aesthetic user interface by strictly 
+applying the **Frosted Glassmorphism & Modern SaaS Dashboard Design System** defined below.
+
+This design system is technology-agnostic (can be written with Tailwind CSS, Vanilla CSS, 
+React, Vue, Svelte, Next.js, or HTML). NO backend or PHP logic is required—focus 100% on 
+pixel-perfect visual presentation, layout composition, typography, color tokens, and micro-interactions.
+
+================================================================================
+1. DESIGN PHILOSOPHY & VISUAL IDENTITY
+================================================================================
+
+- Aesthetic Direction: Apple/macOS-inspired Modern Frosted Glassmorphism.
+- Key Characteristics: Semi-translucent glass panels, generous backdrop blur (`backdrop-blur-xl`), 
+  crisp hairline borders (`1px border`), soft ambient depth shadows, vibrant neon/sky accent gradients, 
+  and smooth micro-interactions (`hover:scale-[1.02] active:scale-[0.98]`).
+- Dual Theme System: Full Light Mode and Dark Mode support with an automatic OS system preference fallback.
+- Radii Hierarchy:
+  * Cards, Modals, Large Panels: `rounded-2xl` (16px / 1rem)
+  * Inputs, Buttons, Dropdowns: `rounded-xl` (12px / 0.75rem)
+  * Status Pills, Badges, Avatar Rings: `rounded-full` (9999px)
+
+================================================================================
+2. COLOR TOKENS & SURFACE DEFINITIONS
+================================================================================
+
+2.1 CANVAS BACKGROUNDS:
+- Light Mode: `#f8fafc` (Tailwind `slate-50`)
+- Dark Mode:  `#020617` (Tailwind `slate-950`)
+
+2.2 FROSTED GLASS SURFACES:
+- Glass Card (Light):
+  * Background: `rgba(255, 255, 255, 0.75)` (Tailwind `bg-white/75`)
+  * Backdrop Filter: `blur(16px)` (Tailwind `backdrop-blur-xl`)
+  * Border: `1px solid rgba(255, 255, 255, 0.60)` (Tailwind `border border-white/60`)
+  * Shadow: `0 8px 32px 0 rgba(0, 0, 0, 0.05)` (Soft glass elevation)
+- Glass Card (Dark):
+  * Background: `rgba(15, 23, 42, 0.75)` (Tailwind `bg-slate-900/75`)
+  * Backdrop Filter: `blur(16px)` (Tailwind `backdrop-blur-xl`)
+  * Border: `1px solid rgba(30, 41, 59, 0.80)` (Tailwind `border border-slate-800/80`)
+  * Shadow: `0 8px 32px 0 rgba(0, 0, 0, 0.37)` (Deep ambient shadow)
+- Glass Navigation & Sticky Headers:
+  * Light: `rgba(255, 255, 255, 0.80)` with `blur(12px)` + `border-b border-slate-200/70`
+  * Dark:  `rgba(2, 6, 23, 0.80)` with `blur(12px)` + `border-b border-slate-800/70`
+
+2.3 ACCENTS & GRADIENTS:
+- Primary Brand Gradient: `linear-gradient(to right, #0ea5e9, #6366f1, #8b5cf6)` (Sky 500 -> Indigo 600 -> Purple 600)
+- Ambient Glow Shadow: `box-shadow: 0 0 20px -5px rgba(14, 165, 233, 0.35)`
+- Brand Sky Colors:
+  * Brand 50:  `#f0f9ff`
+  * Brand 100: `#e0f2fe`
+  * Brand 400: `#38bdf8`
+  * Brand 500: `#0ea5e9` (Main action brand color)
+  * Brand 600: `#0284c7`
+  * Brand 900: `#0c4a6e`
+
+2.4 SEMANTIC STATUS COLORS (Translucent Glass Badges):
+- Active / Success / Live:
+  * Light: `bg-emerald-500/10 text-emerald-600 border border-emerald-500/20`
+  * Dark:  `bg-emerald-500/15 text-emerald-400 border border-emerald-500/30`
+- Pending / Waiting / Warning:
+  * Light: `bg-amber-500/10 text-amber-600 border border-amber-500/20`
+  * Dark:  `bg-amber-500/15 text-amber-400 border border-amber-500/30`
+- Danger / Error / Rejected:
+  * Light: `bg-rose-500/10 text-rose-600 border border-rose-500/20`
+  * Dark:  `bg-rose-500/15 text-rose-400 border border-rose-500/30`
+- Neutral / Inactive / Completed:
+  * Light: `bg-slate-500/10 text-slate-600 border border-slate-500/20`
+  * Dark:  `bg-slate-500/15 text-slate-400 border border-slate-500/30`
+- Special / Processing / Info:
+  * Light: `bg-purple-500/10 text-purple-600 border border-purple-500/20`
+  * Dark:  `bg-purple-500/15 text-purple-400 border border-purple-500/30`
+
+================================================================================
+3. TYPOGRAPHY & ICONOGRAPHY
+================================================================================
+
+- Font Family:
+  * Primary Sans: `'Plus Jakarta Sans', system-ui, -apple-system, sans-serif`
+  * Monospace: `'JetBrains Mono', monospace` (for metrics, tags, IDs, hashes)
+- Text Contrast:
+  * Primary Headings: `text-slate-900 dark:text-white font-extrabold tracking-tight`
+  * Body Text: `text-slate-700 dark:text-slate-300 font-medium`
+  * Secondary / Meta: `text-slate-500 dark:text-slate-400 text-xs`
+  * Category / Section Headers: `text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500`
+- Icons:
+  * Style: Lucide Icons or Feather Icons (clean, line-stroke: 1.75px to 2px).
+
+================================================================================
+4. CORE COMPONENT BLUEPRINTS (HTML / TAILWIND & CSS)
+================================================================================
+
+4.1 FROSTED GLASS CONTAINER / CARD:
+```html
+<div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm dark:shadow-none transition-all duration-200">
+    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800/80">
+        <div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+                Card Title
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Card description or subtitle goes here</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <!-- Optional Actions -->
+        </div>
+    </div>
+    <div>
+        <!-- Content Body -->
+    </div>
+</div>
+```
+
+4.2 KPI METRIC STAT CARD:
+```html
+<div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm transition-all hover:scale-[1.01]">
+    <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Revenue</span>
+        <div class="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-baseline gap-2">
+        <span class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">$48,250</span>
+        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-0.5">
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> +14.2%
+        </span>
+    </div>
+</div>
+```
+
+4.3 ACTIVE LIVE SESSION BANNER (PULSING MONITOR):
+```html
+<div class="border border-emerald-500/30 dark:border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-950/10 rounded-2xl p-4 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+        </span>
+        <span class="text-xs font-bold text-emerald-900 dark:text-emerald-200">System Live & Operational</span>
+    </div>
+    <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Updated just now</span>
+</div>
+```
+
+4.4 GLASS FORM INPUT:
+```html
+<div class="space-y-1.5">
+    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+        Input Label *
+    </label>
+    <input 
+        type="text" 
+        placeholder="Enter value..."
+        class="w-full bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 backdrop-blur-md transition-all shadow-xs"
+    />
+</div>
+```
+
+4.5 PRIMARY GRADIENT ACTION BUTTON:
+```html
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-sky-500/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">
+    <i data-lucide="plus" class="w-4 h-4"></i>
+    <span>Create Action</span>
+</button>
+```
+
+4.6 FROSTED STATUS PILL (DOT + BADGE):
+```html
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    Active
+</span>
+```
+
+4.7 GLASS DATA TABLE:
+```html
+<div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+        <thead>
+            <tr class="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-4">Entity</th>
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium text-slate-700 dark:text-slate-300">
+            <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold flex items-center justify-center text-xs">
+                        Z
+                    </div>
+                    <span>Enterprise Tier Subscription</span>
+                </td>
+                <td class="py-3.5 px-4 text-xs text-slate-500">Oct 28, 2026</td>
+                <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active
+                    </span>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                    <button class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+```
+
+4.8 3-MODE THEME TOGGLE (LIGHT / SYSTEM / DARK):
+```html
+<div class="inline-flex items-center p-1 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-xs">
+    <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition" title="Light Mode">
+        <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-500"></i>
+    </button>
+    <button class="p-1.5 rounded-lg bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm transition" title="System Match">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+    </button>
+    <button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-200 transition" title="Dark Mode">
+        <i data-lucide="moon" class="w-3.5 h-3.5 text-sky-400"></i>
+    </button>
+</div>
+```
+
+================================================================================
+5. STANDALONE TAILWIND CONFIG & CUSTOM CSS UTILITIES
+================================================================================
+
+If using Tailwind CSS, inject this configuration:
+```javascript
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        brand: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          900: '#0c4a6e',
+        }
+      },
+      boxShadow: {
+        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.08)',
+        'glass-dark': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+        'glow': '0 0 20px -5px rgba(14, 165, 233, 0.35)',
+      }
+    }
+  }
+};
+```
+
+Custom CSS utility classes (Vanilla or Tailwind `@layer`):
+```css
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+.dark ::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.7); }
+
+/* Anti-FOUC Theme Pre-render Script */
+/* Add in <head> before rendering */
+/*
+<script>
+  (function() {
+    const saved = localStorage.getItem('app_theme') || 'system';
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (saved === 'system' && dark)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  })();
+</script>
+*/
+```
+
+================================================================================
+6. YOUR TASK
+================================================================================
+
+Please build the frontend UI for:
+[DESCRIBE YOUR APP SCREEN / COMPONENT / PAGES HERE]
+
+Requirements:
+1. Apply the Frosted Glassmorphism Theme with 100% precision.
+2. Build responsive desktop and mobile views.
+3. Ensure both Light Mode and Dark Mode look stunning.
+4. Output clean, modular code using [SPECIFY YOUR TARGET TECH STACK: React / Vue / Tailwind / Next.js / HTML].
+
+--------------------------------------------------------------------------------
+<<< END OF PROMPT <<<
+--------------------------------------------------------------------------------

@@ -1,0 +1,203 @@
+================================================================================
+MASTER AI PROMPT: MODERN GLASSMORPHISM THEME FOR CORE PHP APPLICATIONS
+Extract & Theme Blueprint from Zoom Pool Manager (ZPM)
+================================================================================
+
+[HOW TO USE THIS FILE]
+Copy the prompt section below and paste it into ChatGPT, Claude, Cursor, DeepSeek,
+or any AI coding assistant along with your specific requirements.
+
+--------------------------------------------------------------------------------
+>>> COPY FROM HERE >>>
+--------------------------------------------------------------------------------
+
+You are a senior UI/UX frontend designer and expert Core PHP software architect.
+Your task is to build a modern, high-aesthetic web application using Core PHP
+(PHP 8.x, procedural or lightweight MVC, PDO MySQL, without requiring Node.js or
+heavy frontend build tooling).
+
+You must strictly adopt the Modern Frosted Glassmorphism & SaaS Dashboard Theme
+detailed below.
+
+================================================================================
+1. DESIGN SYSTEM SPECIFICATIONS
+================================================================================
+
+1.1 OVERALL AESTHETIC:
+- Design Style: Ultra-clean, modern Apple / macOS-inspired Frosted Glassmorphism.
+- Theme Modes: Full Light Mode and Dark Mode support with a 3-way toggle:
+  Light, Dark, and System (OS auto-detection with localStorage persistence).
+- Radii: Generous modern corners: rounded-xl (12px) and rounded-2xl (16px).
+- Surfaces: Semi-translucent frosted glass cards, subtle hairline borders,
+  ambient glow shadows, and backdrop blur.
+
+1.2 COLOR PALETTE:
+- Background:
+  * Light Mode: bg-slate-50 (#f8fafc)
+  * Dark Mode:  bg-slate-950 (#020617)
+- Frosted Glass Surfaces:
+  * Light Card:  bg-white/75 backdrop-blur-xl border border-white/60 shadow-sm
+  * Dark Card:   bg-slate-900/75 backdrop-blur-xl border border-slate-800/80 shadow-2xl
+  * Light Nav:   bg-white/80 backdrop-blur-lg border-b border-slate-200/70
+  * Dark Nav:    bg-slate-950/80 backdrop-blur-lg border-b border-slate-800/70
+  * Light Input: bg-white/60 backdrop-blur-md border border-slate-200 text-slate-800
+  * Dark Input:  bg-slate-800/60 backdrop-blur-md border border-slate-700/80 text-slate-100
+- Brand Accent Colors:
+  * Brand 50:  #f0f9ff
+  * Brand 100: #e0f2fe
+  * Brand 400: #38bdf8
+  * Brand 500: #0ea5e9 (Sky Blue) or #2b7fff (Royal Blue)
+  * Brand 600: #0284c7 or #0058e6
+  * Brand 700: #0369a1 or #0043bd
+  * Brand 900: #0c4a6e
+  * Accent Gradient: bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600
+- Semantic Status Colors (Pills & Badges):
+  * Active / Live / Success:  bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20
+  * Warning / Pending / Wait: bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20
+  * Danger / Error / Reject:  bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20
+  * Completed / Inactive:     bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20
+  * Processing / Special:     bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20
+
+1.3 TYPOGRAPHY:
+- Primary Sans: 'Plus Jakarta Sans', system-ui, sans-serif
+- Monospace:    'JetBrains Mono', monospace
+- Hierarchy:
+  * Page Title:    text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight
+  * Section Title: text-base font-semibold text-slate-900 dark:text-white
+  * Nav Headers:   text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500
+  * Body Text:     text-sm text-slate-700 dark:text-slate-300 font-medium
+  * Captions/Meta: text-xs text-slate-500 dark:text-slate-400
+
+1.4 ICONS & LIBRARIES:
+- Icons: Lucide Icons (via CDN https://unpkg.com/lucide@latest)
+- CSS: Tailwind CSS (via Play CDN https://cdn.tailwindcss.com)
+- Interactivity: Alpine.js (via CDN https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js)
+
+================================================================================
+2. CORE PHP APPLICATION ARCHITECTURE
+================================================================================
+
+Structure the application with modular includes for zero template overhead:
+
+/project-root
+  ├── config/
+  │     ├── config.php       (Database credentials, base URL, session init)
+  │     └── database.php     (PDO MySQL connection helper with error handling)
+  ├── includes/
+  │     ├── header.php       (HTML <head>, Anti-FOUC theme script, fonts, CDN)
+  │     ├── sidebar.php      (Collapsible frosted glass navigation with active states)
+  │     ├── navbar.php       (Sticky top glass bar, search, 3-mode theme switcher)
+  │     └── footer.php       (Footer credits, Alpine.js theme controller, Lucide init)
+  ├── assets/
+  │     └── css/custom.css   (Optional custom glass overrides)
+  ├── index.php              (Authentication or home redirect)
+  ├── dashboard.php          (Overview with stat cards & activity data table)
+  └── [feature].php          (CRUD operations)
+
+================================================================================
+3. REUSABLE UI CODE SNIPPETS (READY-TO-USE)
+================================================================================
+
+3.1 ANTI-FOUC THEME INITIALIZER (Place in <head>):
+```html
+<script>
+    (function() {
+        const savedTheme = localStorage.getItem('app_theme') || 'system';
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (savedTheme === 'system' && systemDark)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    })();
+</script>
+```
+
+3.2 FROSTED GLASS CARD:
+```html
+<div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-6 shadow-sm dark:shadow-none transition-all">
+    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800/80">
+        <h3 class="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+            Section Title
+        </h3>
+        <span class="text-xs text-slate-500">Optional Action</span>
+    </div>
+    <div>
+        <!-- Card Body Content -->
+    </div>
+</div>
+```
+
+3.3 METRIC STAT CARD:
+```html
+<div class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/60 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm">
+    <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Users</span>
+        <div class="p-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+    </div>
+    <div class="mt-4 flex items-baseline gap-2">
+        <span class="text-3xl font-black text-slate-900 dark:text-white">2,845</span>
+        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">+8.4%</span>
+    </div>
+</div>
+```
+
+3.4 GLASS FORM INPUT:
+```html
+<input
+    type="text"
+    placeholder="Search or enter details..."
+    class="w-full bg-white/60 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500 backdrop-blur-md transition-all"
+/>
+```
+
+3.5 PRIMARY ACTION BUTTON:
+```html
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]">
+    <i data-lucide="plus" class="w-4 h-4"></i>
+    <span>Create Item</span>
+</button>
+```
+
+3.6 STATUS BADGE:
+```html
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    Active
+</span>
+```
+
+3.7 3-MODE THEME TOGGLE (Alpine.js):
+```html
+<div class="inline-flex items-center p-1 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-xs">
+    <button type="button" @click="setTheme('light')" :class="themeMode === 'light' ? 'bg-white text-sky-600 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="Light Mode">
+        <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+    </button>
+    <button type="button" @click="setTheme('system')" :class="themeMode === 'system' ? 'bg-white dark:bg-slate-700 text-sky-600 dark:text-sky-400 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="System Mode">
+        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+    </button>
+    <button type="button" @click="setTheme('dark')" :class="themeMode === 'dark' ? 'bg-slate-700 text-sky-400 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'" class="p-1.5 rounded-lg transition" title="Dark Mode">
+        <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+    </button>
+</div>
+```
+
+================================================================================
+4. YOUR CODING TASK
+================================================================================
+
+Now, please write the complete Core PHP application for:
+[INSERT YOUR APPLICATION REQUIREMENTS, FEATURES, AND MODULES HERE]
+
+Requirements for your output:
+1. Provide clean, well-commented Core PHP 8 code (using PDO for database queries).
+2. Render pages using the modular layout (header.php, sidebar.php, navbar.php, footer.php).
+3. Ensure every page includes light & dark mode frosted glass styling with responsive sidebar navigation.
+4. Provide the MySQL CREATE TABLE SQL statements necessary to run the project.
+
+--------------------------------------------------------------------------------
+<<< END OF PROMPT <<<
+--------------------------------------------------------------------------------

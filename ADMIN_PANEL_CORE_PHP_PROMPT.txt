@@ -1,0 +1,170 @@
+================================================================================
+MASTER AI PROMPT: PLUG-AND-PLAY ADMIN PANEL (CORE PHP & GLASSMORPHIC SAAS THEME)
+Inspired by Zoom Pool Manager (ZPM) Visual Architecture
+================================================================================
+
+[HOW TO USE THIS PROMPT]
+1. Copy everything between ">>> COPY FROM HERE >>>" and "<<< END OF PROMPT <<<".
+2. Paste it into your AI assistant (ChatGPT, Claude, Cursor, DeepSeek, Antigravity, etc.).
+3. At the bottom under "[CUSTOMIZE YOUR PROJECT DETAILS HERE]", specify what your project 
+   is (e.g., E-commerce Store, School Management, CRM, Hospital, IoT Fleet, Real Estate, etc.).
+4. The AI will generate a complete, working Core PHP Admin Panel with authentication, 
+   CRUD tables, analytics stat cards, settings, and role management in this exact theme!
+
+--------------------------------------------------------------------------------
+>>> COPY FROM HERE >>>
+--------------------------------------------------------------------------------
+
+You are an expert Full-Stack Core PHP Software Architect and Elite UI/UX Designer.
+Your task is to build a modern, production-ready, modular **Admin Panel** in **Core PHP 8.x**
+(using PDO MySQL, clean procedural or lightweight OOP, zero Node.js/NPM dependencies).
+
+The entire admin panel must strictly feature the **Zoom Pool Manager Frosted Glassmorphism Theme**
+with native Light Mode, Dark Mode, and System theme synchronization.
+
+================================================================================
+1. DESIGN SYSTEM SPECIFICATIONS
+================================================================================
+
+1.1 GENERAL AESTHETICS:
+- Style: Frosted glassmorphism (`backdrop-blur-xl`, semi-translucent surfaces, hairline borders).
+- Corners: `rounded-2xl` (16px) for cards, modals, and containers; `rounded-xl` (12px) for inputs and buttons.
+- Shadows: Soft ambient glass shadows (`shadow-sm` on light mode, deep dark glass depth on dark mode).
+- Theme Modes: 3-way toggle (Light, Dark, and OS System preference) with Anti-FOUC pre-render script.
+
+1.2 COLOR PALETTE:
+- Backgrounds:
+  * Light Mode: `bg-slate-50` (#f8fafc)
+  * Dark Mode:  `bg-slate-950` (#020617)
+- Glass Panels (Cards, Navbars, Sidebars):
+  * Light Card: `bg-white/75 backdrop-blur-xl border border-white/60 shadow-sm`
+  * Dark Card:  `bg-slate-900/75 backdrop-blur-xl border border-slate-800/80 shadow-2xl`
+  * Light Sidebar: `bg-white/90 backdrop-blur-2xl border-r border-slate-200/80`
+  * Dark Sidebar:  `bg-slate-900/90 backdrop-blur-2xl border-r border-white/5`
+  * Sticky Header: `bg-white/75 dark:bg-slate-900/60 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/5`
+- Primary Brand Gradient & Accents:
+  * Brand Sky: `#0ea5e9` | Indigo: `#6366f1` | Purple: `#8b5cf6`
+  * Primary Button: `bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-md shadow-sky-500/25`
+  * Active Navigation Pill: `bg-sky-50 text-sky-600 border border-sky-200 dark:bg-sky-500/15 dark:text-sky-400 dark:border-sky-500/30 font-semibold shadow-sm`
+- Semantic Status Badges (Dot + Pill):
+  * Active / Online:  `bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20`
+  * Warning / Pending: `bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20`
+  * Danger / Blocked:  `bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20`
+  * Neutral / Offline: `bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20`
+
+1.3 TYPOGRAPHY & LIBRARIES:
+- Fonts: `'Plus Jakarta Sans'` (primary text) & `'JetBrains Mono'` (IDs, codes, IP addresses).
+- CDN Dependencies (Zero Node build required):
+  * Tailwind CSS: `<script src="https://cdn.tailwindcss.com"></script>`
+  * Alpine.js: `<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>`
+  * Lucide Icons: `<script src="https://unpkg.com/lucide@latest"></script>`
+
+================================================================================
+2. ADMIN PANEL ARCHITECTURE & FOLDER STRUCTURE
+================================================================================
+
+Structure the Core PHP Admin Panel cleanly into:
+
+/admin/
+  ├── config/
+  │     ├── config.php          # Session security, base URL, timezone
+  │     └── database.php        # PDO MySQL connection wrapper with error handling
+  ├── includes/
+  │     ├── auth_check.php      # Redirects to login if not authenticated or lacks role
+  │     ├── header.php          # HTML <head>, anti-FOUC theme script, fonts, CDN scripts
+  │     ├── sidebar.php         # Glassmorphic collapsible sidebar with role-aware nav
+  │     ├── navbar.php          # Sticky top bar (Search, 3-mode theme toggle, notifications, profile)
+  │     └── footer.php          # Attribution, Alpine theme manager script, Lucide initializer
+  ├── index.php                 # Login page (glassmorphic card, CSRF protection, password_verify)
+  ├── logout.php                # Clean session destroy and redirect
+  ├── dashboard.php             # Main admin dashboard (4 KPI metric cards, live sessions, recent table)
+  ├── users.php                 # User & Role Management (CRUD table, status badges, role filters)
+  ├── records.php               # Main Data/Resource CRUD Management (domain-specific data table)
+  ├── logs.php                  # System Activity & Audit Trail (timestamps, IP, user action badges)
+  ├── settings.php              # App Settings (Branding, SMTP config, Security toggles)
+  └── database.sql              # Clean MySQL schema with seed admin credentials
+
+================================================================================
+3. CORE ADMIN MODULES & FEATURES REQUIRED
+================================================================================
+
+1. AUTHENTICATION & SECURITY:
+   - Login page with centered frosted glass card, email/password fields, and CSRF token.
+   - Password hashing using `password_hash()` and verification with `password_verify()`.
+   - Role-Based Access Control (RBAC): Support for at least two roles: `admin` and `manager`.
+   - SQL injection prevention via PDO prepared statements (`$stmt->prepare()`).
+   - XSS sanitization via `htmlspecialchars($val, ENT_QUOTES, 'UTF-8')`.
+
+2. DASHBOARD KPI CARDS:
+   - 4-column metric grid displaying:
+     1. Total Primary Records (with icon and % comparison)
+     2. Active Now / Live Sessions (with emerald pulsing indicator)
+     3. Pending Approvals / Tasks (with amber icon)
+     4. Health / Performance / Success Rate (with indigo gauge icon)
+
+3. RESPONSIVE FROSTED SIDEBAR:
+   - Organization logo/mark with gradient square.
+   - Categorized sections:
+     * OVERVIEW: Dashboard, Analytics
+     * MANAGEMENT: Users & Roles, [Primary Data Records]
+     * GOVERNANCE: Approvals, System Activity Logs
+     * SETTINGS: General Config, Mail/SMTP, Security
+   - Session User Profile card at the bottom with avatar letter, email, and one-click Logout.
+
+4. FROSTED TOP HEADER:
+   - Mobile hamburger menu button.
+   - Current page title indicator.
+   - Global Quick Search bar with keyboard shortcut tag (`⌘K`).
+   - 3-Way Theme Switcher (Sun for Light, Monitor for System, Moon for Dark).
+   - Notification Bell icon with unread badge counter.
+   - Gradient Primary Action Button (e.g. "+ Add Record").
+
+5. DATA TABLES & CRUD:
+   - Translucent table header (`text-[11px] font-bold uppercase tracking-wider text-slate-400`).
+   - Smooth row hover (`hover:bg-slate-50/50 dark:hover:bg-slate-800/40`).
+   - Action buttons (View modal, Edit record, Delete with confirmation).
+   - Status pills with dot indicators.
+   - Search filter input + pagination bar.
+
+6. SETTINGS PANEL:
+   - Tabbed layout (General Branding, Email Configuration, Security Settings).
+   - Glass inputs with focus glow rings and clean uppercase labels.
+
+================================================================================
+4. DATABASE SCHEMA (MYSQL / PDO)
+================================================================================
+
+Provide the SQL script for:
+1. `admins` (id, name, email, password, role, status, avatar, created_at, last_login)
+2. `[primary_items]` (domain-specific data records matching project details)
+3. `activity_logs` (id, user_id, action, details, ip_address, created_at)
+4. `system_settings` (setting_key, setting_value, updated_at)
+
+Seed default credentials:
+- Email: `admin@example.com`
+- Password: `Password123!` (properly hashed with BCRYPT)
+- Role: `admin`
+
+================================================================================
+5. READY-TO-USE CODE TEMPLATES
+================================================================================
+
+Include complete, working, production-grade PHP code for:
+- `config/config.php` & `config/database.php`
+- `includes/header.php`, `includes/sidebar.php`, `includes/navbar.php`, `includes/footer.php`
+- `index.php` (Login view)
+- `dashboard.php` (KPI stats, live session banner, recent records table)
+- `users.php` (User management CRUD table with status pills and action modals)
+- `settings.php` (Configuration form with save handler)
+
+================================================================================
+[CUSTOMIZE YOUR PROJECT DETAILS HERE]
+================================================================================
+Project Name: [e.g., Nexus Inventory / CloudCRM / MediCare / FleetTrack]
+Primary Entities to Manage: [e.g., Products & Orders / Leads & Clients / Patients & Doctors]
+Specific Custom Fields: [List any custom columns, statuses, or calculations needed]
+Additional Features: [e.g., Export to CSV, PDF receipts, Email alerts]
+
+--------------------------------------------------------------------------------
+<<< END OF PROMPT <<<
+--------------------------------------------------------------------------------
